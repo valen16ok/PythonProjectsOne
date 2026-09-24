@@ -1,16 +1,12 @@
-# This is a sample Python script.
+s = "Was it a car or a cat I saw?"
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+s_one = "".join([char for char in s if not char.isalnum() and not char.isspace()])
+
+s_two = []
+
+for c in s[::-1]:
+     s_two.append(c)
+
+s_three = "".join(s_two)
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
