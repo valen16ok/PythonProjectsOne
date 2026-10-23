@@ -10,6 +10,8 @@ class BookNotOwnedError(Exception):
 class BookNotFoundError(Exception):
     pass
 
+__name__ = "__main__"
+
 class Book:
     def __init__(self, title, author):
         self.title = title
@@ -44,7 +46,7 @@ class Library:
     def add_book(self, title, author):
         for b in self.books:
             if b.title == title:
-                raise BookAlreadyInStoreError(f"{title} is already in store.")
+               raise BookAlreadyInStoreError(f"{title} is already in store.")
         book = Book(title,author)
         self.books.append(book)
         return book
@@ -57,7 +59,7 @@ class Library:
             elif b.title == book_title and b.is_available:
                 self.books.remove(b)
                 print(f"{book_title} removed successfully.")
-                return
+                return b
         raise BookNotFoundError(f"{book_title} not found.")
 
 class Member:
@@ -88,116 +90,117 @@ class Member:
                 return b
         raise BookNotOwnedError(f"You do not own {book_title}.")
 
-library_one = Library()
-library_one.add_book("Atomic Habits", "James Clear")
-library_one.add_book("The 5AM Club", "Robin Sharma")
-library_one.add_book("Ego is the Enemy", "Ryan Holiday")
-library_one.add_book("The Obstacle is the way", "Ryan Holiday")
-library_one.add_book("Meditations", "Marcus Aurelius")
-
-print(library_one.books)
-print(library_one.check_book_availability("Ego is the Enemy"))
-
-valentine = Member("Valentine")
-try:
-    valentine.borrow_book("Meditations", library_one)
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-print(library_one.books)
-
-amos = Member("Amos")
-try:
-    amos.borrow_book("Meditations", library_one)
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-print(library_one.books)
-
-try:
-    library_one.remove_book("Meditations")
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-print(library_one.books)
-
-library_one.add_book("Steve Jobs", "Walter Isaacson")
-library_one.add_book("The power of self-confidence", "Brian Tracy")
-
-try:
-    valentine.return_book("Meditations")
-except BookNotOwnedError as e:
-    print(f"{e}")
-print(library_one.books)
-
-try:
-    amos.borrow_book("Meditations", library_one)
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-print(library_one.books)
-
-try:
-    amos.return_book("Meditations")
-except BookNotOwnedError as e:
-    print(f"{e}")
-print(library_one.books)
-
-try:
-    valentine.borrow_book("Meditations", library_one)
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-
-print(library_one.books)
-
-try:
-    library_one.remove_book("Meditations")
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-print(library_one.books)
-
-try:
-    valentine.return_book("Meditations")
-except BookNotOwnedError as e:
-    print(f"{e}")
-
-try:
-    library_one.remove_book("Meditations")
-except BookCurrentlyBorrowedError as e:
-    print(f"{e}")
-except BookNotFoundError as e:
-    print(f"{e}")
-
-# Expect: BookAlreadyInStoreError
-try:
+if __name__ == "__main__":
+    library_one = Library()
     library_one.add_book("Atomic Habits", "James Clear")
-except BookAlreadyInStoreError as e:
-    print(e)
+    library_one.add_book("The 5AM Club", "Robin Sharma")
+    library_one.add_book("Ego is the Enemy", "Ryan Holiday")
+    library_one.add_book("The Obstacle is the way", "Ryan Holiday")
+    library_one.add_book("Meditations", "Marcus Aurelius")
 
-# Expect: BookNotOwnedError
-try:
-    amos.return_book("Atomic Habits")
-except BookNotOwnedError as e:
-    print(e)
+    print(library_one.books)
+    print(library_one.check_book_availability("Ego is the Enemy"))
 
-# Expect: BookNotFoundError
-try:
-    valentine.borrow_book("Dune", library_one)
-except BookNotFoundError as e:
-    print(e)
+    valentine = Member("Valentine")
+    try:
+        valentine.borrow_book("Meditations", library_one)
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+    print(library_one.books)
 
-# Expect: BookNotFoundError
-try:
-    library_one.remove_book("Dune")
-except BookNotFoundError as e:
-    print(e)
-print(library_one.books)
-#Testing and debugging is an important and normal part of building projects.
+    amos = Member("Amos")
+    try:
+        amos.borrow_book("Meditations", library_one)
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    try:
+        library_one.remove_book("Meditations")
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    library_one.add_book("Steve Jobs", "Walter Isaacson")
+    library_one.add_book("The power of self-confidence", "Brian Tracy")
+
+    try:
+        valentine.return_book("Meditations")
+    except BookNotOwnedError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    try:
+        amos.borrow_book("Meditations", library_one)
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    try:
+        amos.return_book("Meditations")
+    except BookNotOwnedError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    try:
+        valentine.borrow_book("Meditations", library_one)
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+
+    print(library_one.books)
+
+    try:
+        library_one.remove_book("Meditations")
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+    print(library_one.books)
+
+    try:
+        valentine.return_book("Meditations")
+    except BookNotOwnedError as e:
+        print(f"{e}")
+
+    try:
+        library_one.remove_book("Meditations")
+    except BookCurrentlyBorrowedError as e:
+        print(f"{e}")
+    except BookNotFoundError as e:
+        print(f"{e}")
+
+    # Expect: BookAlreadyInStoreError
+    try:
+        library_one.add_book("Atomic Habits", "James Clear")
+    except BookAlreadyInStoreError as e:
+        print(e)
+
+    # Expect: BookNotOwnedError
+    try:
+        amos.return_book("Atomic Habits")
+    except BookNotOwnedError as e:
+        print(e)
+
+    # Expect: BookNotFoundError
+    try:
+        valentine.borrow_book("Dune", library_one)
+    except BookNotFoundError as e:
+        print(e)
+
+    # Expect: BookNotFoundError
+    try:
+        library_one.remove_book("Dune")
+    except BookNotFoundError as e:
+        print(e)
+    print(library_one.books)
+    #Testing and debugging is an important and normal part of building projects.

@@ -1,6 +1,8 @@
+#Importing random so the computer can generate a random integer to facilitate it's move.
 import random
 from random import randint
 
+#Function to define how the computer makes a move
 def computer_move():
     roll = randint(1, 100)
     if roll <= 33:
@@ -13,6 +15,7 @@ def computer_move():
         computer_says = "S"
         return computer_says
 
+#This is what happens when a player makes a move
 def player_move():
     while True:
             move = input("Make your move (R, P, S or T(End Game)): ").upper().strip()
@@ -23,22 +26,25 @@ def player_move():
             print("Invalid choice. Please enter R, P or S")
     return move
 
+#Counter variables to be displayed at the end of the game
 wins = 0
 losses = 0
 draws = 0
 moves = 0
 
+#This message displays when the user wins a round
 def win_message():
     print(f"It's a win, you chose {player_choice} while computer chose {computer_choice}")
     print(f"Wins:{wins}, Losses:{losses}, Draws:{draws}")
     print(f"You have made {moves} moves")
 
+#This message displays when the user loses a round
 def loss_message():
     print(f"It's a loss, you chose {player_choice} while computer chose {computer_choice}")
     print(f"Wins:{wins}, Losses:{losses}, Draws:{draws}")
     print(f"You have made {moves} moves")
 
-
+#The while loop and the playing experience
 while True:
     computer_choice = computer_move()
     player_choice = player_move()

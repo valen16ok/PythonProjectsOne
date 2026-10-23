@@ -2,6 +2,9 @@ import csv
 from collections import defaultdict
 
 
+class InvalidAmountError(Exception):
+      pass
+
 def load_expenses():
     expenses = []
     try:
@@ -26,15 +29,23 @@ def add_expense(expenses):
     while True:
             expense_description = input("Enter expense description: ")
             expense_description = expense_description.lower()
-            try:
-                expense_amount = float(input("Enter expense amount: "))
-            except ValueError:
-                continue
+
+            while True:
+                    expense_amount = float(input("Enter expense amount: "))
+                    try:
+                        if expense_amount <= 0:
+                            print("Invalid amount")
+                            continue
+                    except ValueError:
+                        print("Invalid Amount")
+                        continue
+
             expense_category = input("Enter expense category: ")
             expense_category = expense_category.lower()
 
             expenses.append({"description": expense_description, "amount" : expense_amount, "category" : expense_category})
             save_expenses(expenses)
+
             while True:
                 cont_or_quit = input("Press c to continue, q to quit: ").lower()
 
@@ -59,7 +70,7 @@ def total_expenses(expenses):
 def spending_by_category(expenses):
     cate_dict = defaultdict(float)
     for expense in expenses:
-        cate_dict[expense['category']] += expense['amount']
+        cate_dict[expense['category'].lower()] += expense['amount']
     return cate_dict
 
 def delete_expense(expenses):
@@ -120,35 +131,38 @@ def update_expense_amount(expenses):
         except ValueError:
             print("Invalid, enter a number between 1 to 5.")
 
-expenses_ = load_expenses()
-view_expenses(expenses_)
-while True:
-    try:
-        initial_input = int(input("""Enter a number shown to perform corresponding action: 
-                            1. Add expense
-                            2. View expenses
-                            3. View expense by category
-                            4. Update expense amount
-                            5. Delete expense
-                            6. View expense total
-                            0. Quit
-                            : """))
-        if initial_input == 0:
-            break
-        elif initial_input == 1:
-            add_expense(expenses_)
-        elif initial_input == 2:
-            view_expenses(expenses_)
-        elif initial_input == 3:
-            for category,total in spending_by_category(expenses_).items():
-                print(f"Category - {category} , Total - {total:.2f} ")
-        elif initial_input == 4:
-            update_expense_amount(expenses_)
-        elif initial_input == 5:
-            delete_expense(expenses_)
-        elif initial_input == 6:
-            print(f"${total_expenses(expenses_):.2f}")
-        else:
-            print("Invalid number.")
-    except ValueError:
-        print("Invalid, enter a number between 1 and 5.")
+if __name__ == "__main__":
+
+    expenses_ = load_expenses()
+    view_expenses(expenses_)
+
+    while True:
+        try:
+            initial_input = int(input("""Enter a number shown to perform corresponding action: 
+                                1. Add expense
+                                2. View expenses
+                                3. View expense by category
+                                4. Update expense amount
+                                5. Delete expense
+                                6. View expense total
+                                0. Quit
+                                : """))
+            if initial_input == 0:
+                break
+            elif initial_input == 1:
+                add_expense(expenses_)
+            elif initial_input == 2:
+                view_expenses(expenses_)
+            elif initial_input == 3:
+                for category,total in spending_by_category(expenses_).items():
+                    print(f"Category - {category} , Total - {total:.2f} ")
+            elif initial_input == 4:
+                update_expense_amount(expenses_)
+            elif initial_input == 5:
+                 delete_expense(expenses_)
+            elif initial_input == 6:
+                print(f"${total_expenses(expenses_):.2f}")
+            else:
+                print("Invalid number.")
+        except ValueError:
+            print("Invalid, enter a number between 1 and 5.")
