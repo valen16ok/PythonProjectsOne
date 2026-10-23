@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+
 class BookAlreadyInStoreError(Exception):
     pass
 
@@ -9,8 +12,6 @@ class BookNotOwnedError(Exception):
 
 class BookNotFoundError(Exception):
     pass
-
-__name__ = "__main__"
 
 class Book:
     def __init__(self, title, author):
@@ -58,7 +59,7 @@ class Library:
                 raise BookCurrentlyBorrowedError(f"{book_title} is currently borrowed.")
             elif b.title == book_title and b.is_available:
                 self.books.remove(b)
-                print(f"{book_title} removed successfully.")
+                logger.info(f"{book_title} removed successfully.")
                 return b
         raise BookNotFoundError(f"{book_title} not found.")
 
@@ -77,7 +78,7 @@ class Member:
            #Lend book only sets the availability of the specified book to False, that's the only thing it does.
                    borrowed_book = library.lend_book(book_title)
                    self.books_in_use.append(borrowed_book)
-                   print(f"{book_title} successfully borrowed by {self.name}")
+                   logger.info(f"{book_title} successfully borrowed by {self.name}")
                    return True
            raise BookNotFoundError(f"{book_title} not found in the Library.")
 
@@ -86,11 +87,12 @@ class Member:
             if b.title == book_title:
                 b.is_available = True
                 self.books_in_use.remove(b)
-                print(f"{book_title} successfully returned by {self.name}.")
+                logger.info(f"{book_title} successfully returned by {self.name}.")
                 return b
         raise BookNotOwnedError(f"You do not own {book_title}.")
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s : %(message)s")
     library_one = Library()
     library_one.add_book("Atomic Habits", "James Clear")
     library_one.add_book("The 5AM Club", "Robin Sharma")
