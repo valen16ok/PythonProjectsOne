@@ -1,7 +1,6 @@
 import csv
 from collections import defaultdict
 
-
 class InvalidAmountError(Exception):
       pass
 
@@ -24,6 +23,19 @@ def save_expenses(expenses):
         writer.writerow(["description","amount","category"])
         for expense in expenses:
             writer.writerow([expense["description"],expense["amount"],expense["category"]])
+
+def total_expenses(expenses):
+    total_ = 0
+    for expense in expenses:
+         total_ += expense['amount']
+    return total_
+
+def spending_by_category(expenses):
+    cate_dict = defaultdict(float)
+    for expense in expenses:
+        cate_dict[expense['category'].lower()] += expense['amount']
+    return cate_dict
+
 
 def add_expense(expenses):
     while True:
@@ -60,18 +72,6 @@ def add_expense(expenses):
 def view_expenses(expenses):
     for index,expense in enumerate(expenses):
         print(f"{index + 1}. {expense['description']} - ${expense['amount']} - ({expense['category']})")
-
-def total_expenses(expenses):
-    total_ = 0
-    for expense in expenses:
-         total_ += expense['amount']
-    return total_
-
-def spending_by_category(expenses):
-    cate_dict = defaultdict(float)
-    for expense in expenses:
-        cate_dict[expense['category'].lower()] += expense['amount']
-    return cate_dict
 
 def delete_expense(expenses):
         while True:
@@ -139,13 +139,13 @@ if __name__ == "__main__":
     while True:
         try:
             initial_input = int(input("""Enter a number shown to perform corresponding action: 
+                                0. Quit
                                 1. Add expense
                                 2. View expenses
                                 3. View expense by category
                                 4. Update expense amount
                                 5. Delete expense
-                                6. View expense total
-                                0. Quit
+                                6. View expense total                                
                                 : """))
             if initial_input == 0:
                 break
@@ -165,4 +165,5 @@ if __name__ == "__main__":
             else:
                 print("Invalid number.")
         except ValueError:
-            print("Invalid, enter a number between 1 and 5.")
+            print("Invalid, enter a number between 0 and 6.")
+

@@ -85,6 +85,7 @@ def test_that_500_error_from_get_weather_raises_weather_service_error():
         "weather" : [{"description" : "clear-sky"}]
     }
 
+#This line causes the fake to raise an exception when called, rather than return a value.
     fake.raise_for_status.side_effect = requests.exceptions.HTTPError(response=Mock(status_code=500))
 
     with patch("basic_weather_app.requests.get", return_value=fake):

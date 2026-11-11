@@ -34,16 +34,16 @@ from dotenv import load_dotenv
 #     timeout=5
 # )
 
-response_two = requests.get(
-    "https://api.openweathermap.org/data/2.5/weather",
-    params={"lat": 5, "lon": 5, "appid": "66056bad421d95796ed40fb0a3906869", "units": "metric"},
-    timeout=5
-)
-
-print(response_two.json())
-print(response_two.json()['weather'][0]['id'])
-print(response_two.json()['weather'][0]['main'])
-print(response_two.json()['weather'][0]['description'])
+# response_two = requests.get(
+#     "https://api.openweathermap.org/data/2.5/weather",
+#     params={"lat": 5, "lon": 5, "appid": "66056bad421d95796ed40fb0a3906869", "units": "metric"},
+#     timeout=5
+# )
+#
+# print(response_two.json())
+# print(response_two.json()['weather'][0]['id'])
+# print(response_two.json()['weather'][0]['main'])
+# print(response_two.json()['weather'][0]['description'])
 
 # result = requests.get(
 #     "https://api.openweathermap.org/geo/1.0/direct",
@@ -52,3 +52,13 @@ print(response_two.json()['weather'][0]['description'])
 # )
 #
 # print(result.json())
+
+import requests
+
+response_two = requests.get(
+    "https://api.frankfurter.dev/v2/rates",
+    timeout=5
+)
+
+print(response_two.json()) #This API returns a list of dictionaries.
+

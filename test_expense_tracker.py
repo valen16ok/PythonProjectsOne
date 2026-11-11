@@ -1,5 +1,6 @@
 import pytest
-from CSVExpenseTracker import total_expenses, spending_by_category, add_expense
+from expense_tracker.reports import total_expenses, spending_by_category
+from expense_tracker.storage import save_expenses, load_expenses
 
 @pytest.fixture()
 def expenses():
@@ -30,5 +31,30 @@ def test_spending_category_ignores_capitalization(expenses):
     res = spending_by_category(expenses)
     assert len(res) == 2
     assert res["food"] == pytest.approx(42.5)
+
+def test_save_then_load_round_trip(tmp_path):
+    file = tmp_path / "expenses.csv"
+    expenses = [{"description": "lunch", "amount": 12.5, "category":"food"}]
+    save_expenses(expenses,file)
+    assert load_expenses(file) == expenses
+
+def test_amount_returns_as_float(tmp_path):
+    file = tmp_path / "expenses.csv"
+    expenses = [{"description": "lunch", "amount": 12.5, "category":"food"}]
+    save_expenses(expenses,file)
+    load_expenses(file)
+    assert expenses[0]["amount"] == float(12.5)
+
+def test_missing_file_returns_empty_array(tmp_path):
+    file = tmp_path / "nothing.csv"
+    assert not file.exists()
+    assert load_expenses(file) == []
+    #The file does not exist, but it doesn't pass the test, the error is coming from the lone above this line.
+
+def test_saving_empty_list_returns_empty_list(tmp_path):
+    file = tmp_path / "nothing.csv"
+    expenses = []
+    save_expenses(expenses,file)
+    assert load_expenses(file) == []
 
 
