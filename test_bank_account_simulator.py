@@ -1,5 +1,5 @@
 import pytest
-from BankAccountSimulator import BankAccount, InsufficientFundsError, NegativeDepositError, NegativeWithdrawalError, InvalidAmountZeroError
+from bank_account_simulator import BankAccount, InsufficientFundsError, NegativeDepositError, NegativeWithdrawalError, InvalidAmountZeroError
 
 @pytest.fixture()
 def account():

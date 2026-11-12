@@ -4,37 +4,37 @@ from collections import defaultdict
 class InvalidAmountError(Exception):
       pass
 
-def load_expenses():
-    expenses = []
-    try:
-        with open("expenses.csv", "r", newline="") as f:
-                reader = csv.reader(f)
-                next(reader)
-                for row in reader:
-                    expenses.append({"description" : row[0],"amount" : float(row[1]),  "category" : row[2]})
-
-    except FileNotFoundError:
-        pass
-    return expenses
-
-def save_expenses(expenses):
-    with open("expenses.csv", "w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["description","amount","category"])
-        for expense in expenses:
-            writer.writerow([expense["description"],expense["amount"],expense["category"]])
-
-def total_expenses(expenses):
-    total_ = 0
-    for expense in expenses:
-         total_ += expense['amount']
-    return total_
-
-def spending_by_category(expenses):
-    cate_dict = defaultdict(float)
-    for expense in expenses:
-        cate_dict[expense['category'].lower()] += expense['amount']
-    return cate_dict
+# def load_expenses():
+#     expenses = []
+#     try:
+#         with open("expenses.csv", "r", newline="") as f:
+#                 reader = csv.reader(f)
+#                 next(reader)
+#                 for row in reader:
+#                     expenses.append({"description" : row[0],"amount" : float(row[1]),  "category" : row[2]})
+#
+#     except FileNotFoundError:
+#         pass
+#     return expenses
+#
+# def save_expenses(expenses):
+#     with open("expenses.csv", "w", newline="") as f:
+#         writer = csv.writer(f)
+#         writer.writerow(["description","amount","category"])
+#         for expense in expenses:
+#             writer.writerow([expense["description"],expense["amount"],expense["category"]])
+#
+# def total_expenses(expenses):
+#     total_ = 0
+#     for expense in expenses:
+#          total_ += expense['amount']
+#     return total_
+#
+# def spending_by_category(expenses):
+#     cate_dict = defaultdict(float)
+#     for expense in expenses:
+#         cate_dict[expense['category'].lower()] += expense['amount']
+#     return cate_dict
 
 
 def add_expense(expenses):

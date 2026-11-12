@@ -1,6 +1,8 @@
 import pytest
-from expense_tracker.reports import total_expenses, spending_by_category
-from expense_tracker.storage import save_expenses, load_expenses
+from _pytest import monkeypatch
+
+from expense_tracker_python_package.reports import total_expenses, spending_by_category
+from expense_tracker_python_package.storage import save_expenses, load_expenses
 
 @pytest.fixture()
 def expenses():
@@ -46,15 +48,25 @@ def test_amount_returns_as_float(tmp_path):
     assert expenses[0]["amount"] == float(12.5)
 
 def test_missing_file_returns_empty_array(tmp_path):
-    file = tmp_path / "nothing.csv"
+    file = tmp_path / "not.csv"
     assert not file.exists()
     assert load_expenses(file) == []
-    #The file does not exist, but it doesn't pass the test, the error is coming from the lone above this line.
 
 def test_saving_empty_list_returns_empty_list(tmp_path):
     file = tmp_path / "nothing.csv"
     expenses = []
     save_expenses(expenses,file)
     assert load_expenses(file) == []
+
+def test_load_empty_file_returns_empty_list(tmp_path):
+     file = tmp_path / "empty.csv"
+     file.write_text("")
+     assert load_expenses(file) == []
+     assert file.stat().st_size == 0
+
+def test_save_does_not_touch_default_file(tmp_path):
+    monkeypatch.chdir(tmp_path)
+    save_expenses([],tmp_path / "x.csv")
+    assert not (tmp_path / "expenses.csv").exists()
 
 

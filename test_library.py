@@ -1,6 +1,6 @@
 import pytest
 
-from LibraryOOP import Library, BookAlreadyInStoreError, Member, BookNotFoundError, BookNotOwnedError, BookCurrentlyBorrowedError
+from library_oop import Library, BookAlreadyInStoreError, Member, BookNotFoundError, BookNotOwnedError, BookCurrentlyBorrowedError
 
 @pytest.fixture()
 def library():
