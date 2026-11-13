@@ -1,8 +1,9 @@
 import pytest
 from _pytest import monkeypatch
+from expense_tracker.cli import main
 
-from expense_tracker_python_package.reports import total_expenses, spending_by_category
-from expense_tracker_python_package.storage import save_expenses, load_expenses
+from expense_tracker.reports import total_expenses, spending_by_category
+from expense_tracker.storage import save_expenses, load_expenses
 
 @pytest.fixture()
 def expenses():
@@ -64,9 +65,33 @@ def test_load_empty_file_returns_empty_list(tmp_path):
      assert load_expenses(file) == []
      assert file.stat().st_size == 0
 
-def test_save_does_not_touch_default_file(tmp_path):
+def test_save_does_not_touch_default_file(tmp_path,monkeypatch):
     monkeypatch.chdir(tmp_path)
-    save_expenses([],tmp_path / "x.csv")
-    assert not (tmp_path / "expenses.csv").exists()
+    save_expenses([],tmp_path/"x.csv")
+    assert not (tmp_path/"expenses.csv").exists()
 
+def test_total_on_empty_file_then_quit(monkeypatch, capsys, tmp_path):
+    answers = iter(["6", "0"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+
+    main(tmp_path / "expenses.csv")
+
+    assert "0.00" in capsys.readouterr().out
+
+def test_add_expense(tmp_path, monkeypatch):
+    file = tmp_path/"nothing.csv"
+    expenses = [{"description": "lunch", "amount": 12.5, "category":"food"}]
+    save_expenses(expenses,file)
+    load_expenses(file)
+    assert (tmp_path/"nothing.csv").exists()
+    monkeypatch.chdir(tmp_path)
+
+def test_non_numeric_menu_choice_prints_message_then_quits(monkeypatch, capsys,tmp_path):
+    answers = iter(["abc","0"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+
+    main(tmp_path/"nothing.csv")
+
+    out = capsys.readouterr().out
+    assert "Invalid" in out
 
