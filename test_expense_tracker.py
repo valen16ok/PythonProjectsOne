@@ -1,5 +1,4 @@
 import pytest
-from _pytest import monkeypatch
 from expense_tracker.cli import main
 
 from expense_tracker.reports import total_expenses, spending_by_category
@@ -94,4 +93,3 @@ def test_non_numeric_menu_choice_prints_message_then_quits(monkeypatch, capsys,t
 
     out = capsys.readouterr().out
     assert "Invalid" in out
-
