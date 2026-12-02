@@ -13,7 +13,6 @@ class ContactNotFoundError(Exception):
 def create_table(conn):
     with conn:
         conn.execute("CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE COLLATE NOCASE, phone TEXT, email TEXT)")
-        conn.commit()
 
 def add_contact(conn, name, phone, email):
     name = name.strip().lower()
