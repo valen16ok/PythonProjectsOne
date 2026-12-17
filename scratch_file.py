@@ -1,25 +1,37 @@
-import sqlite3
-
+# import sqlite3
+#
+# # conn = sqlite3.connect(":memory:") #A throwaway database that lives in RAM
+# # conn.execute("CREATE TABLE contacts (name TEXT, phone TEXT)")
+# # conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ada", "123"))
+# # conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ben", "456"))
+# # conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ada", "456"))
+# # sqlite3.connect("scratch.db")
+# #
+# # for row in conn.execute("SELECT name, phone FROM contacts WHERE name = ?", ("Ada",)):
+# #     print(row)
+#
 # conn = sqlite3.connect(":memory:") #A throwaway database that lives in RAM
 # conn.execute("CREATE TABLE contacts (name TEXT, phone TEXT)")
 # conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ada", "123"))
 # conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ben", "456"))
-# conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ada", "456"))
-# sqlite3.connect("scratch.db")
+# conn.commit()
 #
-# for row in conn.execute("SELECT name, phone FROM contacts WHERE name = ?", ("Ada",)):
-#     print(row)
+# name = "x' or '1' = '1"
+#
+# query = f"SELECT name, phone FROM contacts WHERE name = '{name}'"
+# print(query)
+# print(conn.execute(query).fetchall())
+#
+# print(conn.execute("SELECT name, phone FROM contacts WHERE name = ?", (name,)).fetchall())
 
-conn = sqlite3.connect(":memory:") #A throwaway database that lives in RAM
-conn.execute("CREATE TABLE contacts (name TEXT, phone TEXT)")
-conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ada", "123"))
-conn.execute("INSERT INTO contacts VALUES (?, ?)", ("Ben", "456"))
-conn.commit()
+import argparse
 
-name = "x' or '1' = '1"
+parser = argparse.ArgumentParser(prog="notes")
+sub = parser.add_subparsers(dest="command",required=True)
 
-query = f"SELECT name, phone FROM contacts WHERE name = '{name}'"
-print(query)
-print(conn.execute(query).fetchall())
+add = sub.add_parser("add")
+add.add_argument("title")
+add.add_argument("body")
 
-print(conn.execute("SELECT name, phone FROM contacts WHERE name = ?", (name,)).fetchall())
+args = parser.parse_args()
+print(args.command, args.title, args.body)
