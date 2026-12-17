@@ -1,3 +1,10 @@
 .env
-contacts.db
-notes.db
+contacts.json
+data.json
+tasks.json
+test.txt
+__pycache__/
+*.db
+*.csv
+.venv
+.idea
