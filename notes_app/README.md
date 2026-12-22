@@ -2,9 +2,11 @@
 A command line note-taking app for planning, organizing and learning; backed by SQLite.
 
 ## Install and run
+* No dependencies to  install (Standard Library only).
+* Developed on Python 3.14.7
 ```bash
 git clone https://github.com/valen16ok/PythonProjectsOne
-cd notes_app
+cd PythonProjectsOne
 python -m notes_app list
 ```
 * python -m notes_app only works from the folder that contains notes_app
@@ -28,7 +30,7 @@ python -m notes_app list
    python -m notes_app add "your_title" "your_body"
    ``` 
    ```bash
-    Added note 6
+  Added note 6
    ```
   
 * Find: this command returns any note(s) that match the search term. It ignores case.
@@ -44,7 +46,7 @@ python -m notes_app list
    python -m notes_app update 6 "Milk,egg,bread,rice"
    ```  
      ```bash
-   Updated note 6
+   Note updated successfully
    ``` 
 * Delete: this command deletes the specified note
    ```bash
@@ -65,10 +67,6 @@ pytest
 ```
 30 tests, all using in-memory or temporary databases, so they never touch your real notes.
 
-```bash
-"30 tests, all using in-memory or temporary databases, so they never touch your real notes"
-```
-
 ## How it's built
 * **db.py** - Handles data, never prints.
 * **cli.py** - Contains argparse, enables cli interaction for the user.
@@ -77,5 +75,5 @@ pytest
 This separation ensured that `db.py` never prints. Because of this, I was able to test storage logic with an in-memory database with no CLI involvement.
 
 ## One lesson learnt
-* Deleting the `WHERE` from `update_note` was caught by exactly one test; `test_update_leaves_other_notes_unchanged`. Without the where clause, the bodies of all notes where updated, meaning it passed tests checking if that particular note was updated, but this particular test checked if only that note was updated and all other notes stayed the same.  Other notes were changed, and therefore the error was caught.
+* Deleting the `WHERE` from `update_note` was caught by exactly one test; `test_update_leaves_other_notes_unchanged`. Without the `WHERE` clause, the bodies of all notes were updated, meaning it passed tests checking if that particular note was updated, but this particular test checked if only that note was updated and all other notes stayed the same.  Other notes were changed, and therefore the error was caught. This taught me that mutation testing can help spot weaknesses in your existing tests.
 
