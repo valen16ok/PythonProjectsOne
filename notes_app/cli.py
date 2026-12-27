@@ -65,7 +65,7 @@ def main(argv=None, db_path=DEFAULT_DB):
             except NoteNotFoundError as e:
                 print(e, file=sys.stderr)
                 return 1
-            print(f"Updated note {args.note_id}")
+            print(f"Note updated successfully")
         elif args.command == "delete":
             try:
                 delete_note(conn, args.note_id)

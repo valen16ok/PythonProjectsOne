@@ -84,7 +84,3 @@ if __name__ == "__main__":
             print(f"{e}")
         except UnexpectedReplyError as e:
             print(f"{e}")
-
-
-
-

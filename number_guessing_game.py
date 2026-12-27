@@ -21,14 +21,3 @@ while True:
         print(f"The number is greater than {guess}")
     else:
         print(f"The number is less than {guess}")
-
-
-
-
-
-
-
-
-
-
-

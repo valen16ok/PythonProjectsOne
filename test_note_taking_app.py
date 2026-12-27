@@ -186,4 +186,3 @@ def test_note_object(conn):
     add_note(conn,"The 3 commandments","Hear no evil, see no evil, speak no evil","2026-11-25T08:15:01")
     cursor = find_notes(conn,"The 3 commandments")
     assert cursor == [Note(1,"The 3 commandments","Hear no evil, see no evil, speak no evil","2026-11-25T08:15:01")]
-
