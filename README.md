@@ -21,7 +21,7 @@ A CLI-based application which allows you to add, update, list, find, and delete 
 |   CSV Expense tracker   |                    Allows for the management of expenses.                     |         Python functions          |   https://github.com/valen16ok/PythonProjectsOne/tree/master/expense_tracker   |
 |       Weather app       | Can retrieve the weather info of cities around the world using a weather API. | Application Programming Interface |   https://github.com/valen16ok/PythonProjectsOne/blob/master/basic_weather_app.py   |
 |   Currency converter    |         Converts currencies from one form to the other using an API.          | Application Programming Interface |   https://github.com/valen16ok/PythonProjectsOne/blob/master/currency_converter.py   |
-|  Contact book (SQLite)  |                Uses SQLite database to manage phone contacts.                 |             Databases             |   https://github.com/valen16ok/PythonProjectsOne/blob/master/contact_book.py   |
+|  Contact book (SQLite)  |                Uses SQLite database to manage phone contacts.                 |             Databases             |   https://github.com/valen16ok/PythonProjectsOne/blob/master/contact_db.py   |
 |        Notes app        |     Allows the adding, updating, deleting, finding and listing of notes.      |     Argpase, OOP, Databases.      |   https://github.com/valen16ok/PythonProjectsOne/tree/master/notes_app   |
 
 ## Running the code and tests
