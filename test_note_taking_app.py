@@ -131,7 +131,7 @@ def test_update_changes_body_(capsys,tmp_path):
     code = main(["update","1","new body"],db_path=tmp_path/"random.db")
 
     assert code == 0
-    assert "Updated note" in capsys.readouterr().out
+    assert "Note updated successfully" in capsys.readouterr().out
 
     code_two = main(["find","new"],db_path=tmp_path/"random.db")
     out = capsys.readouterr().out
